@@ -7,7 +7,7 @@ Vite + React 18 + TypeScript + Tailwind + shadcn/ui (`src/components/ui`, genera
 
 ## Mapa
 - Rutas: `src/App.tsx` → `/`, `/experience`, `/about`, `/contact`, `/join`.
-- Textos EN/ES: `src/contexts/LanguageContext.tsx` (todas las cadenas; leer por rangos con grep, es largo). Bloque `en` arriba, `es` empieza ~línea 357.
+- Textos EN/ES: `src/contexts/LanguageContext.tsx` (todas las cadenas; leer por rangos con grep, es largo). Bloque `en` arriba, `es` empieza ~línea 346.
 - Secciones de inicio: `src/components/sections/` (solo Hero y Quote están en uso; WhyChooseUs, CTASection, FlipCard y ServiceInquiryForm existen pero no se montan).
 - Animaciones: `src/components/ui/ScrollReveal.tsx`, `src/hooks/use-scroll-animation.ts`, `use-counter-animation.ts`.
 
