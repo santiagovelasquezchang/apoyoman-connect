@@ -8,8 +8,11 @@ Vite + React 18 + TypeScript + Tailwind + shadcn/ui (`src/components/ui`, genera
 ## Mapa
 - Rutas: `src/App.tsx` → `/`, `/experience`, `/about`, `/contact`, `/join`.
 - Textos EN/ES: `src/contexts/LanguageContext.tsx` (todas las cadenas; leer por rangos con grep, es largo). Bloque `en` arriba, `es` empieza ~línea 346.
-- Secciones de inicio: `src/components/sections/` (solo Hero y Quote están en uso; WhyChooseUs, CTASection, FlipCard y ServiceInquiryForm existen pero no se montan).
-- Animaciones: `src/components/ui/ScrollReveal.tsx`, `src/hooks/use-scroll-animation.ts`, `use-counter-animation.ts`.
+- Inicio: `src/pages/Index.tsx` (hero, servicios `#services`, línea de tiempo, frase, CTA). Datos de proyectos: `src/data/track-record.ts`.
+- Piezas compartidas: `src/components/site/` (Logo, PageHero, SectionHead, CtaBand). `src/components/sections/` y ScrollReveal ya no se usan.
+
+## Diseño
+Archivo (ancho 112% en títulos, `.figure` 125% para cifras). Colores en `src/index.css`: navy, steel, stone, gold (solo logo y botón principal). Sin tarjetas con sombra, sin íconos decorativos, sin etiquetas en mayúsculas; secciones separadas por líneas. Una sola animación (`.settle` en los héroes).
 
 ## Comandos
 `npm run dev` · `npm run build` · `npm run lint` · `npm test`

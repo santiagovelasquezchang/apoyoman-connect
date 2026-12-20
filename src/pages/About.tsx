@@ -1,195 +1,100 @@
 import { Layout } from "@/components/layout/Layout";
-import { Link } from "react-router-dom";
-import {
-  ArrowRight,
-  Shield,
-  Users,
-  Building2,
-  CheckCircle,
-  Zap,
-  Globe,
-  Target,
-  Eye,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { CtaBand } from "@/components/site/CtaBand";
+import { PageHero } from "@/components/site/PageHero";
+import { SectionHead } from "@/components/site/SectionHead";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import aboutBg from "@/assets/about-bg.jpg";
 import ctaBg from "@/assets/cta-bg.jpg";
 
 export default function About() {
   const { t } = useLanguage();
 
-  const advantages = [
-    { icon: Shield, titleKey: "about.adv1.title", descKey: "about.adv1.desc" },
-    { icon: Zap, titleKey: "about.adv2.title", descKey: "about.adv2.desc" },
-    { icon: Globe, titleKey: "about.adv3.title", descKey: "about.adv3.desc" },
-    { icon: Building2, titleKey: "about.adv4.title", descKey: "about.adv4.desc" },
-    { icon: CheckCircle, titleKey: "about.adv5.title", descKey: "about.adv5.desc" },
+  const facts = [
+    { value: "1989", label: t("about.fact.founded") },
+    { value: "20+", label: t("about.fact.years") },
+    { value: "1,000+", label: t("about.fact.workers") },
+    { value: "5", label: t("about.fact.projects") },
   ];
-
-  const values = [
-    { icon: Shield, titleKey: "about.val1.title", descKey: "about.val1.desc" },
-    { icon: Target, titleKey: "about.val2.title", descKey: "about.val2.desc" },
-    { icon: Eye, titleKey: "about.val3.title", descKey: "about.val3.desc" },
-    { icon: Users, titleKey: "about.val4.title", descKey: "about.val4.desc" },
-  ];
+  const advantages = [1, 2, 3, 4, 5];
+  const values = [1, 2, 3, 4];
 
   return (
     <Layout>
-      {/* Hero Section */}
-      <section className="relative pt-24 pb-16 md:pt-32 md:pb-20 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img src={aboutBg} alt="" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-primary/80" />
-        </div>
-        <div className="container mx-auto px-4 md:px-6 text-center relative z-10">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground mb-6">
-            {t("aboutPage.title")}{" "}
-            <span className="text-accent">{t("aboutPage.titleAccent")}</span>
-          </h1>
-          <p className="text-lg md:text-xl text-primary-foreground/80 max-w-3xl mx-auto">
-            {t("aboutPage.description")}
-          </p>
-        </div>
-      </section>
+      <PageHero
+        image={aboutBg}
+        title={`${t("aboutPage.title")} ${t("aboutPage.titleAccent")}`}
+        description={t("aboutPage.description")}
+      />
 
-      {/* What is Apoyoman */}
-      <section className="section-padding bg-background">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            <ScrollReveal variant="slide-left">
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
-                {t("about.whatTitle")}
-              </h2>
-              <div className="space-y-4 text-muted-foreground leading-relaxed">
-                <p>{t("about.whatP1")}</p>
-                <p>{t("about.whatP2")}</p>
-              </div>
-
-              {/* Key facts */}
-              <div className="grid grid-cols-2 gap-4 mt-8">
-                {[
-                  { value: "1989", labelKey: "about.fact.founded" },
-                  { value: "20+", labelKey: "about.fact.years" },
-                  { value: "1,000+", labelKey: "about.fact.workers" },
-                  { value: "5", labelKey: "about.fact.projects" },
-                ].map((fact) => (
-                  <div key={fact.labelKey} className="bg-section-light rounded-xl p-4 text-center">
-                    <div className="text-2xl font-bold text-accent">{fact.value}</div>
-                    <div className="text-sm text-muted-foreground">{t(fact.labelKey)}</div>
-                  </div>
-                ))}
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal variant="slide-right" delay={200}>
-              <div className="relative">
-                <div className="aspect-[4/3] rounded-xl overflow-hidden relative">
-                  <img src={aboutBg} alt="Oil platform aerial view" className="w-full h-full object-cover" />
-                  <div className="absolute inset-0 bg-primary/60 flex items-center justify-center">
-                    <div className="text-center">
-                      <div className="text-5xl md:text-6xl font-bold text-accent mb-2">
-                        1989
-                      </div>
-                      <p className="text-xl text-primary-foreground font-semibold mb-1">
-                        {t("about.established")}
-                      </p>
-                      <p className="text-primary-foreground/70 text-sm max-w-xs mx-auto">
-                        {t("about.establishedSub")}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Core Values */}
-      <section className="section-padding bg-section-light">
-        <div className="container mx-auto px-4 md:px-6">
-          <ScrollReveal variant="fade-up">
-            <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-                {t("aboutPage.valuesTitle")}
-              </h2>
+      <section className="bg-white py-20 md:py-28">
+        <div className="wrap grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h2 className="text-[32px] text-primary md:text-[44px]">{t("about.whatTitle")}</h2>
+            <div className="mt-8 space-y-5 text-lg leading-relaxed measure">
+              <p>{t("about.whatP1")}</p>
+              <p className="text-steel">{t("about.whatP2")}</p>
             </div>
-          </ScrollReveal>
+          </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {values.map((value, index) => (
-              <ScrollReveal key={value.titleKey} variant="scale-up" delay={index * 100}>
-                <div className="text-center p-6 rounded-xl bg-card border border-border hover:border-accent/50 transition-colors h-full">
-                  <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-accent/10 mb-4">
-                    <value.icon className="h-7 w-7 text-accent" />
-                  </div>
-                  <h3 className="text-xl font-semibold text-foreground mb-2">
-                    {t(value.titleKey)}
-                  </h3>
-                  <p className="text-muted-foreground text-sm">{t(value.descKey)}</p>
+          <aside className="lg:col-span-4 lg:col-start-9">
+            <div className="border-t-[3px] border-primary pt-5">
+              <p className="text-[20px] font-semibold text-primary" style={{ fontStretch: "112%" }}>
+                {t("about.established")}
+              </p>
+              <p className="mt-2 text-[15px] text-steel">{t("about.establishedSub")}</p>
+            </div>
+            <dl className="mt-8 grid grid-cols-2 border-t border-border">
+              {facts.map((f, i) => (
+                <div
+                  key={f.label}
+                  className={`border-b border-border py-6 ${i % 2 === 1 ? "border-l pl-6" : "pr-6"}`}
+                >
+                  <dt className="sr-only">{f.label}</dt>
+                  <dd className="figure text-[36px] text-primary">{f.value}</dd>
+                  <dd className="mt-2 text-[14px] leading-snug text-steel">{f.label}</dd>
                 </div>
-              </ScrollReveal>
+              ))}
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section className="relative isolate overflow-hidden bg-primary py-20 text-white md:py-28">
+        <img src={ctaBg} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-[0.08]" />
+        <div className="wrap">
+          <SectionHead tone="light" title={t("aboutPage.valuesTitle")} />
+          <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            {values.map((n) => (
+              <div key={n} className="border-t border-white/30 pt-6">
+                <h3 className="text-[24px]">{t(`about.val${n}.title`)}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-white/75">{t(`about.val${n}.desc`)}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Competitive Advantages */}
-      <section className="section-padding bg-background">
-        <div className="container mx-auto px-4 md:px-6">
-          <ScrollReveal variant="fade-up">
-            <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-                {t("about.advTitle")}
-              </h2>
-            </div>
-          </ScrollReveal>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {advantages.map((adv, index) => (
-              <ScrollReveal key={adv.titleKey} variant="scale-up" delay={index * 100}>
-                <div className="p-6 rounded-xl bg-card border border-border h-full">
-                  <adv.icon className="h-8 w-8 text-accent mb-4" />
-                  <h3 className="text-lg font-semibold text-foreground mb-2">
-                    {t(adv.titleKey)}
-                  </h3>
-                  <p className="text-muted-foreground text-sm">{t(adv.descKey)}</p>
-                </div>
-              </ScrollReveal>
+      <section className="bg-white py-20 md:py-28">
+        <div className="wrap">
+          <SectionHead title={t("about.advTitle")} />
+          <dl className="mt-14 grid gap-x-16 md:grid-cols-2">
+            {advantages.map((n) => (
+              <div key={n} className="grid gap-2 border-b border-border py-7 sm:grid-cols-5 sm:gap-6">
+                <dt className="text-[19px] font-semibold text-primary sm:col-span-2" style={{ fontStretch: "108%" }}>
+                  {t(`about.adv${n}.title`)}
+                </dt>
+                <dd className="text-[15px] leading-relaxed text-steel sm:col-span-3">{t(`about.adv${n}.desc`)}</dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="relative section-padding overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img src={ctaBg} alt="" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-primary/80" />
-        </div>
-        <div className="container mx-auto px-4 md:px-6 text-center relative z-10">
-          <ScrollReveal variant="fade-up">
-            <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground mb-6">
-              {t("aboutPage.ctaTitle")}
-            </h2>
-            <p className="text-lg text-primary-foreground/80 mb-8 max-w-2xl mx-auto">
-              {t("aboutPage.ctaDescription")}
-            </p>
-            <Button
-              asChild
-              size="lg"
-              className="bg-accent text-accent-foreground hover:bg-accent/90"
-            >
-              <Link to="/contact">
-                {t("aboutPage.ctaButton")}
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-            </Button>
-          </ScrollReveal>
-        </div>
-      </section>
+      <CtaBand
+        title={t("aboutPage.ctaTitle")}
+        description={t("aboutPage.ctaDescription")}
+        action={t("aboutPage.ctaButton")}
+      />
     </Layout>
   );
 }

@@ -47,6 +47,9 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        gold: "hsl(var(--gold))",
+        steel: "hsl(var(--steel))",
+        stone: "hsl(var(--stone))",
         section: {
           light: "hsl(var(--section-light))",
           dark: "hsl(var(--section-dark))",
@@ -68,8 +71,8 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        sans: ["Montserrat", "system-ui", "sans-serif"],
-        heading: ["Montserrat", "system-ui", "sans-serif"],
+        sans: ["Archivo", "system-ui", "sans-serif"],
+        heading: ["Archivo", "system-ui", "sans-serif"],
       },
       keyframes: {
         "accordion-down": {

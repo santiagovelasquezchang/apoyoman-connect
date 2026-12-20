@@ -2,104 +2,62 @@
 @tailwind components;
 @tailwind utilities;
 
-/* APOYOMAN Corporate Design System
-   Sharp, editorial corporate aesthetic
-   All colors are HSL
-*/
+/* APOYOMAN design system
+   Navy  #0B2540  brand, dark bands
+   Ink   #14202B  text
+   Steel #5B6876  secondary text
+   Stone #F1F3F4  quiet sections
+   Rule  #D9DEE3  dividers
+   Gold  #E0A526  logo bar and the primary action only
+   Type: Archivo — wide cut (112%) for display, normal width for reading. */
 
 @layer base {
   :root {
-    /* Corporate Navy Blue - Primary brand color */
-    --primary: 215 65% 18%;
+    --background: 0 0% 100%;
+    --foreground: 209 36% 12%;
+
+    --primary: 211 70% 15%;
     --primary-foreground: 0 0% 100%;
 
-    /* Deep Petroleum/Oil Black - For strong accents */
-    --foreground: 220 20% 10%;
-    --background: 0 0% 100%;
+    --gold: 41 75% 51%;
+    --steel: 211 13% 41%;
+    --stone: 200 10% 95%;
 
-    /* Warm Gold/Amber - Energy industry accent */
-    --accent: 40 85% 50%;
-    --accent-foreground: 220 20% 10%;
-
-    /* Professional grays */
     --card: 0 0% 100%;
-    --card-foreground: 220 20% 10%;
-
+    --card-foreground: 209 36% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 220 20% 10%;
+    --popover-foreground: 209 36% 12%;
 
-    /* Subtle navy secondary */
-    --secondary: 215 25% 95%;
-    --secondary-foreground: 215 65% 18%;
+    --secondary: 200 10% 95%;
+    --secondary-foreground: 211 70% 15%;
 
-    /* Muted tones */
-    --muted: 215 15% 94%;
-    --muted-foreground: 215 15% 45%;
+    --muted: 200 10% 95%;
+    --muted-foreground: 211 13% 41%;
 
-    --destructive: 0 84% 60%;
+    /* shadcn uses accent for hover fills; keep it quiet */
+    --accent: 200 10% 93%;
+    --accent-foreground: 209 36% 12%;
+
+    --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 215 20% 88%;
-    --input: 215 20% 88%;
-    --ring: 215 65% 18%;
+    --border: 210 15% 87%;
+    --input: 210 15% 80%;
+    --ring: 211 70% 30%;
 
-    --radius: 0.5rem;
+    --radius: 0.125rem;
 
-    /* Section backgrounds */
-    --section-light: 215 25% 97%;
-    --section-dark: 215 65% 12%;
+    --section-light: 200 10% 95%;
+    --section-dark: 211 70% 15%;
 
-    /* Sidebar */
-    --sidebar-background: 215 65% 12%;
+    --sidebar-background: 211 70% 15%;
     --sidebar-foreground: 0 0% 95%;
-    --sidebar-primary: 40 85% 50%;
-    --sidebar-primary-foreground: 220 20% 10%;
-    --sidebar-accent: 215 50% 20%;
+    --sidebar-primary: 41 75% 51%;
+    --sidebar-primary-foreground: 209 36% 12%;
+    --sidebar-accent: 211 50% 22%;
     --sidebar-accent-foreground: 0 0% 95%;
-    --sidebar-border: 215 40% 25%;
-    --sidebar-ring: 40 85% 50%;
-  }
-
-  .dark {
-    --background: 220 20% 8%;
-    --foreground: 0 0% 95%;
-
-    --card: 220 20% 12%;
-    --card-foreground: 0 0% 95%;
-
-    --popover: 220 20% 12%;
-    --popover-foreground: 0 0% 95%;
-
-    --primary: 40 85% 50%;
-    --primary-foreground: 220 20% 10%;
-
-    --secondary: 215 30% 18%;
-    --secondary-foreground: 0 0% 95%;
-
-    --muted: 215 25% 20%;
-    --muted-foreground: 215 15% 60%;
-
-    --accent: 215 65% 45%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 0 0% 95%;
-
-    --border: 215 25% 22%;
-    --input: 215 25% 22%;
-    --ring: 40 85% 50%;
-
-    --section-light: 215 25% 15%;
-    --section-dark: 215 65% 8%;
-
-    --sidebar-background: 220 20% 8%;
-    --sidebar-foreground: 0 0% 95%;
-    --sidebar-primary: 40 85% 50%;
-    --sidebar-primary-foreground: 220 20% 10%;
-    --sidebar-accent: 215 30% 18%;
-    --sidebar-accent-foreground: 0 0% 95%;
-    --sidebar-border: 215 25% 22%;
-    --sidebar-ring: 40 85% 50%;
+    --sidebar-border: 211 40% 25%;
+    --sidebar-ring: 41 75% 51%;
   }
 }
 
@@ -108,91 +66,95 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-size: 17px;
+    line-height: 1.6;
+    font-stretch: 100%;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-semibold tracking-tight;
-  }
-}
-
-@layer utilities {
-  .section-padding {
-    @apply py-16 md:py-24 lg:py-32;
-  }
-
-  .container-padding {
-    @apply px-4 md:px-6 lg:px-8;
-  }
-
-  .text-balance {
+  h1, h2, h3, h4 {
+    font-stretch: 112%;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    line-height: 1.1;
     text-wrap: balance;
   }
 
-  .gradient-overlay {
-    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(215 65% 25%) 100%);
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 
-  .gradient-accent {
-    background: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(35 90% 45%) 100%);
-  }
-}
-
-/* Smooth scroll behavior */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Animation utilities — restrained, professional */
-@keyframes fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  ::selection {
+    background: hsl(var(--gold) / 0.35);
   }
 }
 
-.animate-fade-in {
-  animation: fade-in 0.5s ease-out forwards;
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1280px] px-5 md:px-10;
+  }
+
+  .measure {
+    max-width: 68ch;
+  }
+
+  /* Wide numerals for years and counts */
+  .figure {
+    font-stretch: 125%;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 h-12 px-6 text-[15px] font-semibold transition-colors;
+    border-radius: var(--radius);
+  }
+  .btn-gold {
+    @apply btn text-foreground;
+    background: hsl(var(--gold));
+  }
+  .btn-gold:hover {
+    background: hsl(41 75% 45%);
+  }
+  .btn-line-light {
+    @apply btn text-white border border-white/60 hover:bg-white hover:text-primary;
+  }
+  .btn-navy {
+    @apply btn bg-primary text-white hover:bg-primary/90;
+  }
+
+  .link-arrow {
+    @apply inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 decoration-1 hover:underline;
+  }
+
+  .field {
+    @apply flex h-12 w-full border border-input bg-white px-3 text-base text-foreground placeholder:text-steel/70 focus-visible:outline-none focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-primary;
+    border-radius: var(--radius);
+  }
 }
 
-.animation-delay-100 {
-  animation-delay: 100ms;
+/* One orchestrated moment: the hero copy settles on load */
+@keyframes settle {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
 }
-
-.animation-delay-200 {
-  animation-delay: 200ms;
+.settle {
+  opacity: 0;
+  animation: settle 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
+.settle-2 { animation-delay: 0.15s; }
+.settle-3 { animation-delay: 0.3s; }
 
-.animation-delay-300 {
-  animation-delay: 300ms;
-}
-
-.animation-delay-400 {
-  animation-delay: 400ms;
-}
-
-.animation-delay-500 {
-  animation-delay: 500ms;
-}
-
-.animation-delay-600 {
-  animation-delay: 600ms;
-}
-
-/* Reduced motion: respect user preferences */
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-in,
-  .animate-slide-in-left,
-  .animate-slide-in-right,
-  .animate-scale-up {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
+  html { scroll-behavior: auto; }
+  .settle { animation: none; opacity: 1; transform: none; }
 }

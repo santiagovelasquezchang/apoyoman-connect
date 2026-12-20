@@ -1,92 +1,68 @@
 import { Link } from "react-router-dom";
-import { Mail, Linkedin } from "lucide-react";
+import { Logo } from "@/components/site/Logo";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
   const { t } = useLanguage();
+  const year = new Date().getFullYear();
 
-  const footerLinks = [
+  const nav = [
     { name: t("nav.home"), href: "/" },
     { name: t("nav.experience"), href: "/experience" },
     { name: t("nav.about"), href: "/about" },
     { name: t("nav.contact"), href: "/contact" },
+    { name: t("nav.join"), href: "/join" },
   ];
+  const services = [t("footer.service1"), t("footer.service2"), t("footer.service3")];
 
   return (
-    <footer className="bg-primary text-primary-foreground">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="py-12 md:py-16 grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Brand Column */}
-          <div className="lg:col-span-1">
-            <Link to="/" className="inline-flex items-center gap-1.5 mb-4">
-              <svg viewBox="0 0 40 40" fill="none" className="h-9 w-9" xmlns="http://www.w3.org/2000/svg">
-                <path d="M20 4L6 36h7l2.5-6h9l2.5 6h7L20 4zm0 12l3.5 8h-7L20 16z" fill="white" />
-                <rect x="12" y="25" width="16" height="3" rx="1" className="fill-accent" />
-              </svg>
-              <span className="font-bold text-2xl tracking-tight text-primary-foreground">
-                APOYO<span className="text-accent">MAN</span>
-              </span>
-            </Link>
-            <p className="text-primary-foreground/80 text-sm leading-relaxed mb-6">
-              {t("footer.description")}
-            </p>
-            <div className="flex gap-4">
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-full bg-primary-foreground/10 hover:bg-accent hover:text-accent-foreground transition-colors"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={18} />
-              </a>
-            </div>
-          </div>
-
-          {/* Navigation Links */}
-          <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider mb-4">
-              {t("footer.quickLinks")}
-            </h4>
-            <ul className="space-y-3">
-              {footerLinks.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    to={link.href}
-                    className="text-sm text-primary-foreground/70 hover:text-accent transition-colors"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact Info */}
-          <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider mb-4">
-              {t("footer.contact")}
-            </h4>
-            <ul className="space-y-4">
-              <li className="flex items-center gap-3">
-                <Mail size={18} className="text-accent flex-shrink-0" />
-                <a
-                  href="mailto:info@apoyoman.com"
-                  className="text-sm text-primary-foreground/70 hover:text-accent transition-colors"
-                >
-                  info@apoyoman.com
-                </a>
-              </li>
-            </ul>
-          </div>
+    <footer className="bg-primary text-white">
+      <div className="wrap grid gap-12 py-16 md:grid-cols-12 md:py-20">
+        <div className="md:col-span-5">
+          <Logo tone="white" />
+          <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-white/70">{t("footer.description")}</p>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="py-6 border-t border-primary-foreground/10">
-          <p className="text-sm text-primary-foreground/60 text-center">
-            © {currentYear} APOYOMAN. {t("footer.rights")}
+        <div className="md:col-span-2">
+          <h2 className="text-[15px] font-semibold">{t("footer.quickLinks")}</h2>
+          <ul className="mt-5 space-y-3 text-[15px]">
+            {nav.map((l) => (
+              <li key={l.href}>
+                <Link to={l.href} className="text-white/70 hover:text-white">
+                  {l.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="md:col-span-3">
+          <h2 className="text-[15px] font-semibold">{t("footer.services")}</h2>
+          <ul className="mt-5 space-y-3 text-[15px] text-white/70">
+            {services.map((s) => (
+              <li key={s}>
+                <Link to="/#services" className="hover:text-white">
+                  {s}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="md:col-span-2">
+          <h2 className="text-[15px] font-semibold">{t("footer.contact")}</h2>
+          <a href="mailto:info@apoyoman.com" className="mt-5 block text-[15px] text-white/70 hover:text-white">
+            info@apoyoman.com
+          </a>
+        </div>
+      </div>
+
+      <div className="border-t border-white/15">
+        <div className="wrap flex flex-col gap-2 py-6 text-[13px] text-white/55 sm:flex-row sm:justify-between">
+          <p>
+            © {year} Servicios Apoyoman C.A. {t("footer.rights")}
           </p>
+          <p>Venezuela</p>
         </div>
       </div>
     </footer>
