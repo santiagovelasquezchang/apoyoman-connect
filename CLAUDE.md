@@ -1,6 +1,6 @@
 # Apoyoman — sitio web
 
-Sitio corporativo de Servicios Apoyoman C.A. (reclutamiento, outsourcing de personal y nómina/cumplimiento LOTTT para petróleo, energía e infraestructura en Venezuela; 1989–2010, reactivándose en 2026).
+Sitio corporativo de Servicios Apoyoman C.A. (reclutamiento, outsourcing de personal y nómina/cumplimiento LOTTT para petróleo, energía e infraestructura en Venezuela; 1989–2007 (la web aún dice 2010), reactivándose en 2026).
 
 ## Stack
 Vite + React 18 + TypeScript + Tailwind + shadcn/ui (`src/components/ui`, generado — no editar salvo necesidad). Supabase (tabla `leads`) para formularios de contacto; `/join` envía a Google Sheets (webhook) + EmailJS (`src/config/env.ts`).
