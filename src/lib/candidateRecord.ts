@@ -1,4 +1,10 @@
-import { supabase } from "@/integrations/supabase/client";
+import { createClient } from "@supabase/supabase-js";
+import { ENV } from "@/config/env";
+
+/** Cliente del proyecto de la plataforma interna. Solo inserta como visitante: sin sesión. */
+const platform = createClient(ENV.PLATFORM_SUPABASE_URL, ENV.PLATFORM_SUPABASE_PUBLISHABLE_KEY, {
+  auth: { persistSession: false, autoRefreshToken: false },
+});
 
 /** Lo que el formulario /join guarda, en el formato de la tabla `candidates` de la plataforma interna. */
 export interface JoinForm {
@@ -44,9 +50,6 @@ export function toCandidateRow(f: JoinForm) {
 /** Registra al candidato en la plataforma interna. Sin .select(): los visitantes pueden insertar pero no leer.
  *  Un correo ya registrado (23505) no es un error para el visitante: su postulación sigue llegando por la hoja. */
 export async function saveCandidate(f: JoinForm) {
-  // La tabla no está en los tipos generados de Lovable para este proyecto.
-  const { error } = await (supabase as unknown as { from: (t: string) => { insert: (r: object) => Promise<{ error: { code?: string; message: string } | null }> } })
-    .from("candidates")
-    .insert(toCandidateRow(f));
+  const { error } = await platform.from("candidates").insert(toCandidateRow(f));
   if (error && error.code !== "23505") throw new Error(error.message);
 }
