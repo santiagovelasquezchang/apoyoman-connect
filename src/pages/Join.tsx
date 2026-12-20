@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { ENV } from "@/config/env";
 import emailjs from "@emailjs/browser";
+import { saveCandidate } from "@/lib/candidateRecord";
 import { toast } from "sonner";
 import heroBg from "@/assets/hero-bg.jpg";
 
@@ -190,6 +191,7 @@ export default function Join() {
       await Promise.allSettled([
         sendToGoogleSheets(payload),
         sendConfirmationEmail(payload),
+        saveCandidate(formData).catch((err) => console.error("Candidate record error:", err)),
       ]);
 
       setSubmitted(true);
